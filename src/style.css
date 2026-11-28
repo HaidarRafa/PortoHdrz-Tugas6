@@ -1,0 +1,169 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: #1f2937;
+  background: #f5f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.subjudul {
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.versi {
+  font-size: 0.8rem;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.jumlah {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.daftar {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.kosong {
+  margin: 0;
+  padding: 24px 0;
+  text-align: center;
+  color: #6b7280;
+}
+
+.tugas {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.tugas.selesai {
+  background: #f9fafb;
+}
+
+.tugas h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.tugas.selesai h3 {
+  color: #6b7280;
+  text-decoration: line-through;
+}
+
+.matkul {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.875rem;
+}
+
+.status {
+  justify-self: start;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 999px;
+  color: #374151;
+}
+
+.tugas.selesai .status {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.aksi {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: #ffffff;
+  color: #374151;
+}
+
+button:hover {
+  background: #f3f4f6;
+}
+
+button.hapus {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+@media (max-width: 600px) {
+  .wrapper {
+    padding: 20px 12px 32px;
+  }
+
+  .header {
+    flex-direction: column;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+}
