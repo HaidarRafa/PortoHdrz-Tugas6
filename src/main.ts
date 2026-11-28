@@ -1,4 +1,5 @@
 import { appName, appVersion } from './config'
+import { pasangForm } from './form'
 import { muatTugas, simpanTugas } from './storage'
 import { teksStatus, type Task } from './types'
 import './style.css'
@@ -41,6 +42,19 @@ elemen<HTMLElement>('#versi').textContent = `v${appVersion}`
 const daftar = elemen<HTMLDivElement>('#daftar')
 const jumlah = elemen<HTMLSpanElement>('#jumlah')
 
+const isiForm = pasangForm(
+  elemen<HTMLElement>('#form-tugas'),
+  (form) => {
+    const idBaru = daftarTugas.reduce((terbesar, tugas) => Math.max(terbesar, tugas.id), 0) + 1
+    daftarTugas = [...daftarTugas, { id: idBaru, ...form, selesai: false }]
+    simpanDanRender()
+  },
+  (id, form) => {
+    daftarTugas = daftarTugas.map((tugas) => (tugas.id === id ? { ...tugas, ...form } : tugas))
+    simpanDanRender()
+  },
+)
+
 function render(): void {
   const selesai = daftarTugas.filter((tugas) => tugas.selesai).length
   jumlah.textContent = `${selesai}/${daftarTugas.length} selesai`
@@ -70,6 +84,12 @@ function render(): void {
     const aksi = document.createElement('div')
     aksi.className = 'aksi'
 
+    const tombolUbah = document.createElement('button')
+    tombolUbah.type = 'button'
+    tombolUbah.dataset.aksi = 'edit'
+    tombolUbah.dataset.id = String(tugas.id)
+    tombolUbah.textContent = 'Ubah'
+
     const tombolStatus = document.createElement('button')
     tombolStatus.type = 'button'
     tombolStatus.dataset.aksi = 'status'
@@ -83,7 +103,7 @@ function render(): void {
     tombolHapus.dataset.id = String(tugas.id)
     tombolHapus.textContent = 'Hapus'
 
-    aksi.append(tombolStatus, tombolHapus)
+    aksi.append(tombolUbah, tombolStatus, tombolHapus)
     kartu.append(judul, matkul, status, aksi)
     daftar.append(kartu)
   }
@@ -101,6 +121,12 @@ daftar.addEventListener('click', (event) => {
   const aksi = target.dataset.aksi
   const id = Number(target.dataset.id)
   if (!Number.isFinite(id)) return
+
+  if (aksi === 'edit') {
+    const tugas = daftarTugas.find((item) => item.id === id)
+    if (tugas !== undefined) isiForm(tugas)
+    return
+  }
 
   if (aksi === 'status') {
     daftarTugas = daftarTugas.map((tugas) =>
