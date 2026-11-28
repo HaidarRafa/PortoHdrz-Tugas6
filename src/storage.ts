@@ -1,20 +1,30 @@
 import type { Task } from './types'
 
-const data: Record<string, unknown> = {}
+const KUNCI_TUGAS = 'daftar-tugas-kuliah:v1'
 
 export function baca<T>(kunci: string, fallback: T): T {
-  const nilai = data[kunci]
-  return nilai === undefined ? fallback : (nilai as T)
+  try {
+    const teks = localStorage.getItem(kunci)
+    if (teks === null) return fallback
+    return JSON.parse(teks) as T
+  } catch {
+    return fallback
+  }
 }
 
 export function simpan<T>(kunci: string, nilai: T): void {
-  data[kunci] = nilai
+  try {
+    localStorage.setItem(kunci, JSON.stringify(nilai))
+  } catch {
+    return
+  }
 }
 
 export function muatTugas(): Task[] {
-  return baca<Task[]>('daftar-tugas', [])
+  const hasil = baca<Task[]>(KUNCI_TUGAS, [])
+  return Array.isArray(hasil) ? hasil : []
 }
 
 export function simpanTugas(tugas: Task[]): void {
-  simpan('daftar-tugas', tugas)
+  simpan(KUNCI_TUGAS, tugas)
 }
