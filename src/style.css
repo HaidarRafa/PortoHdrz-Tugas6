@@ -204,6 +204,67 @@ button.batal {
   background: #ffffff;
 }
 
+.catatan-petunjuk {
+  margin: 6px 0 12px;
+  color: #6b7280;
+  font-size: 0.85rem;
+}
+
+.catatan-list {
+  display: grid;
+  gap: 8px;
+}
+
+.catatan details {
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.catatan summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.catatan summary::-webkit-details-marker {
+  display: none;
+}
+
+.catatan summary:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.catatan summary::after {
+  content: '+';
+  color: #6b7280;
+}
+
+.catatan details[open] summary::after {
+  content: '−';
+}
+
+.catatan details p {
+  margin: 10px 0 0;
+  color: #4b5563;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.catatan code {
+  background: #f3f4f6;
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 0.85em;
+}
+
 @media (max-width: 600px) {
   .wrapper {
     padding: 20px 12px 32px;
