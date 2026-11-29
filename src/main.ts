@@ -30,6 +30,32 @@ app.innerHTML = `
         </div>
         <div id="daftar" class="daftar"></div>
       </section>
+      <section class="panel catatan">
+        <h2>Catatan Teknologi</h2>
+        <p class="catatan-petunjuk">Klik topik untuk membuka penjelasan singkat.</p>
+        <div class="catatan-list">
+          <details>
+            <summary>Git</summary>
+            <p>Git menyimpan riwayat perubahan kode agar kita bisa membandingkan diff, kembali ke versi lama, dan bekerja lewat branch. Alur umumnya adalah <code>git add</code>, <code>git commit</code>, lalu <code>git push</code> sebelum membuat Pull Request. Contoh: <code>git commit -m "feat: tambah deadline tugas"</code>.</p>
+          </details>
+          <details>
+            <summary>npm</summary>
+            <p>npm adalah package manager sekaligus runner script untuk projek JavaScript. <code>npm install</code> mengunduh dependency dari <code>package.json</code>, sementara <code>npm run dev</code> dan <code>npm run build</code> menjalankan script yang sudah ditentukan. Di projek ini, dependency utamanya adalah TypeScript dan Vite.</p>
+          </details>
+          <details>
+            <summary>TypeScript</summary>
+            <p>TypeScript adalah JavaScript dengan sistem tipe, sehingga kesalahan seperti field <code>deadline</code> yang bertipe salah bisa terdeteksi sebelum aplikasi berjalan. Compiler <code>tsc</code> memeriksa tipe lalu mengubah berkas <code>.ts</code> menjadi JavaScript; karena keluarannya masih source code, perannya juga mirip transpiler. Contoh: <code>interface Task { deadline: string }</code>.</p>
+          </details>
+          <details>
+            <summary>Vite</summary>
+            <p>Vite berperan sebagai dev server sekaligus bundler. Saat development ia menyajikan modul ES dengan hot reload, sedangkan <code>npm run build</code> menggabungkan modul dan CSS menjadi asset di folder <code>dist/</code>. Jika transpiler menyiapkan bahasa, bundler merangkai semua berkas menjadi paket siap deploy.</p>
+          </details>
+          <details>
+            <summary>Environment Variables</summary>
+            <p>Environment variables menyimpan konfigurasi di luar kode, misalnya <code>VITE_APP_NAME</code>. Di Vite, variabel yang boleh dibaca frontend harus diawali <code>VITE_</code> dan diakses lewat <code>import.meta.env.VITE_APP_NAME</code>. Jangan menyimpan API key atau rahasia di sini karena nilainya ikut terkirim ke browser.</p>
+          </details>
+        </div>
+      </section>
     </main>
   </div>
 `
