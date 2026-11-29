@@ -14,11 +14,11 @@ export function pasangForm(
     <form id="formulir" class="formulir" novalidate>
       <div class="form-grid">
         <label>
-          <span>Judul tugas</span>
+          <span>Judul Tugas</span>
           <input id="input-judul" type="text" maxlength="100" autocomplete="off" />
         </label>
         <label>
-          <span>Mata kuliah</span>
+          <span>Mata Kuliah</span>
           <input id="input-matkul" type="text" maxlength="60" autocomplete="off" />
         </label>
       </div>
@@ -52,8 +52,8 @@ export function pasangForm(
     idEdit = tugas === null ? null : tugas.id
     inputJudul.value = tugas === null ? '' : tugas.judul
     inputMatkul.value = tugas === null ? '' : tugas.mataKuliah
-    judulForm.textContent = mode === 'tambah' ? 'Tambah tugas baru' : 'Ubah tugas'
-    tombolSimpan.textContent = mode === 'tambah' ? 'Tambah tugas' : 'Simpan perubahan'
+    judulForm.textContent = mode === 'tambah' ? 'Tambah Tugas Baru' : 'Ubah tugas'
+    tombolSimpan.textContent = mode === 'tambah' ? 'Tambah Tugas' : 'Simpan perubahan'
     tombolBatal.hidden = mode === 'tambah'
     pesan.textContent = ''
   }

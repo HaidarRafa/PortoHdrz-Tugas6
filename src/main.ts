@@ -1,4 +1,4 @@
-import { appName, appVersion } from './config'
+import { appName } from './config'
 import { pasangForm } from './form'
 import { muatTugas, simpanTugas } from './storage'
 import { teksStatus, type Task } from './types'
@@ -19,15 +19,13 @@ app.innerHTML = `
     <header class="header">
       <div>
         <h1 id="nama-aplikasi"></h1>
-        <p class="subjudul">Catatan sederhana untuk tugas kuliah kamu.</p>
       </div>
-      <span id="versi" class="versi"></span>
     </header>
     <main>
       <section id="form-tugas" class="panel"></section>
       <section class="panel">
         <div class="panel-header">
-          <h2>Daftar tugas</h2>
+          <h2>Daftar Tugas</h2>
           <span id="jumlah" class="jumlah"></span>
         </div>
         <div id="daftar" class="daftar"></div>
@@ -37,7 +35,6 @@ app.innerHTML = `
 `
 
 elemen<HTMLElement>('#nama-aplikasi').textContent = appName
-elemen<HTMLElement>('#versi').textContent = `v${appVersion}`
 
 const daftar = elemen<HTMLDivElement>('#daftar')
 const jumlah = elemen<HTMLSpanElement>('#jumlah')
@@ -57,7 +54,7 @@ const isiForm = pasangForm(
 
 function render(): void {
   const selesai = daftarTugas.filter((tugas) => tugas.selesai).length
-  jumlah.textContent = `${selesai}/${daftarTugas.length} selesai`
+  jumlah.textContent = `${selesai}/${daftarTugas.length} Selesai`
 
   if (daftarTugas.length === 0) {
     daftar.innerHTML = '<p class="kosong">Belum ada tugas. Tambahkan tugas pertamamu.</p>'
