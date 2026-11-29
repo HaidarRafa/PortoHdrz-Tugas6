@@ -1,7 +1,7 @@
 import { appName } from './config'
 import { pasangForm } from './form'
 import { muatTugas, simpanTugas } from './storage'
-import { teksStatus, type Task } from './types'
+import { formatDeadline, teksStatus, type Task } from './types'
 import './style.css'
 
 function elemen<T extends Element>(selector: string): T {
@@ -74,6 +74,10 @@ function render(): void {
     matkul.className = 'matkul'
     matkul.textContent = tugas.mataKuliah
 
+    const deadline = document.createElement('p')
+    deadline.className = 'deadline'
+    deadline.textContent = `Deadline: ${formatDeadline(tugas.deadline)}`
+
     const status = document.createElement('span')
     status.className = 'status'
     status.textContent = teksStatus(tugas.selesai)
@@ -101,7 +105,7 @@ function render(): void {
     tombolHapus.textContent = 'Hapus'
 
     aksi.append(tombolUbah, tombolStatus, tombolHapus)
-    kartu.append(judul, matkul, status, aksi)
+    kartu.append(judul, matkul, deadline, status, aksi)
     daftar.append(kartu)
   }
 }

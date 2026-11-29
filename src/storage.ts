@@ -22,7 +22,9 @@ export function simpan<T>(kunci: string, nilai: T): void {
 
 export function muatTugas(): Task[] {
   const hasil = baca<Task[]>(KUNCI_TUGAS, [])
-  return Array.isArray(hasil) ? hasil : []
+  return Array.isArray(hasil)
+    ? hasil.map((tugas) => ({ ...tugas, deadline: tugas.deadline ?? '' }))
+    : []
 }
 
 export function simpanTugas(tugas: Task[]): void {

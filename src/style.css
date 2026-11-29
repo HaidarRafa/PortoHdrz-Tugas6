@@ -95,6 +95,12 @@ body {
   font-size: 0.875rem;
 }
 
+.deadline {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
 .status {
   justify-self: start;
   font-size: 0.75rem;
@@ -151,6 +157,10 @@ button.hapus {
   gap: 6px;
   font-size: 0.85rem;
   color: #4b5563;
+}
+
+.form-grid label.deadline-field {
+  grid-column: 1 / -1;
 }
 
 .form-grid input {

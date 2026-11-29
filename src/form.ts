@@ -21,6 +21,10 @@ export function pasangForm(
           <span>Mata Kuliah</span>
           <input id="input-matkul" type="text" maxlength="60" autocomplete="off" />
         </label>
+        <label class="deadline-field">
+          <span>Deadline Tugas</span>
+          <input id="input-deadline" type="datetime-local" />
+        </label>
       </div>
       <p id="pesan-form" class="pesan" role="alert"></p>
       <div class="form-aksi">
@@ -40,6 +44,7 @@ export function pasangForm(
   const formulir = ambil<HTMLFormElement>('#formulir')
   const inputJudul = ambil<HTMLInputElement>('#input-judul')
   const inputMatkul = ambil<HTMLInputElement>('#input-matkul')
+  const inputDeadline = ambil<HTMLInputElement>('#input-deadline')
   const pesan = ambil<HTMLParagraphElement>('#pesan-form')
   const tombolSimpan = ambil<HTMLButtonElement>('#tombol-simpan')
   const tombolBatal = ambil<HTMLButtonElement>('#tombol-batal')
@@ -52,6 +57,7 @@ export function pasangForm(
     idEdit = tugas === null ? null : tugas.id
     inputJudul.value = tugas === null ? '' : tugas.judul
     inputMatkul.value = tugas === null ? '' : tugas.mataKuliah
+    inputDeadline.value = tugas === null ? '' : tugas.deadline
     judulForm.textContent = mode === 'tambah' ? 'Tambah Tugas Baru' : 'Ubah tugas'
     tombolSimpan.textContent = mode === 'tambah' ? 'Tambah Tugas' : 'Simpan perubahan'
     tombolBatal.hidden = mode === 'tambah'
@@ -64,10 +70,11 @@ export function pasangForm(
     const form: TaskForm = {
       judul: inputJudul.value.trim(),
       mataKuliah: inputMatkul.value.trim(),
+      deadline: inputDeadline.value,
     }
 
-    if (form.judul === '' || form.mataKuliah === '') {
-      pesan.textContent = 'Judul dan mata kuliah wajib diisi.'
+    if (form.judul === '' || form.mataKuliah === '' || form.deadline === '') {
+      pesan.textContent = 'Judul, mata kuliah, dan deadline wajib diisi.'
       return
     }
 
