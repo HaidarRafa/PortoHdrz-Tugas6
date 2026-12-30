@@ -3,8 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1e8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101513" />
     <meta name="description" content="Aplikasi sederhana untuk mengelola daftar tugas kuliah." />
     <title>Daftar Tugas Kuliah</title>
+    <script>
+      (() => {
+        const bacaCookie = () => {
+          try {
+            const item = document.cookie
+              .split('; ')
+              .find((baris) => baris.startsWith('theme='))
+            const nilai = item === undefined ? null : item.slice('theme='.length)
+            return nilai === 'light' || nilai === 'dark' ? nilai : null
+          } catch {
+            return null
+          }
+        }
+
+        const bacaLocal = () => {
+          try {
+            const nilai = localStorage.getItem('theme')
+            return nilai === 'light' || nilai === 'dark' ? nilai : null
+          } catch {
+            return null
+          }
+        }
+
+        let tema = bacaCookie() ?? bacaLocal()
+        if (tema === null) {
+          tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+
+        document.documentElement.dataset.theme = tema
+      })()
+    </script>
   </head>
   <body>
     <div id="app"></div>

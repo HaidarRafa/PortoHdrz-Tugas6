@@ -1,6 +1,7 @@
 import { appName } from './config'
 import { pasangForm } from './form'
 import { muatTugas, simpanTugas } from './storage'
+import { pasangTema } from './theme'
 import { formatDeadline, teksStatus, type Task } from './types'
 import './style.css'
 
@@ -20,6 +21,35 @@ app.innerHTML = `
       <div>
         <h1 id="nama-aplikasi"></h1>
       </div>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Ganti tema">
+        <svg
+          class="theme-toggle__icon theme-toggle__icon--sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <circle cx="12" cy="12" r="3.5"></circle>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.7 4.7l1.6 1.6M17.7 17.7l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.7 19.3l1.6-1.6M17.7 6.3l1.6-1.6"></path>
+        </svg>
+        <svg
+          class="theme-toggle__icon theme-toggle__icon--moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M20.2 14.1A8.3 8.3 0 0 1 9.9 3.8 8.3 8.3 0 1 0 20.2 14.1Z"></path>
+        </svg>
+      </button>
     </header>
     <main>
       <section id="form-tugas" class="panel"></section>
@@ -61,6 +91,7 @@ app.innerHTML = `
 `
 
 elemen<HTMLElement>('#nama-aplikasi').textContent = appName
+pasangTema()
 
 const daftar = elemen<HTMLDivElement>('#daftar')
 const jumlah = elemen<HTMLSpanElement>('#jumlah')
